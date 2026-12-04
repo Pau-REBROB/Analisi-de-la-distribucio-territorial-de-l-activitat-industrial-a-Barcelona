@@ -7,6 +7,12 @@ venv/
 # VS Code
 .vscode/
 
+# Dades originals i processades (es conserven localment)
+dades/originals/**
+!dades/originals/.gitkeep
+dades/processades/**
+!dades/processades/.gitkeep
+
 # Fitxers temporals de QGIS
 *.qgz~
 *.qgs~

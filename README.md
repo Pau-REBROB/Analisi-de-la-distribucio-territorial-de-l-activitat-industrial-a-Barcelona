@@ -1,6 +1,6 @@
 # 1. Objectius del projecte
 ## Objectiu principal
-Desenvolupar un petit flux de treball automatitzat que permeti analitzar i comparar la distribució espacial de l'activitat industrial a Barcelona.
+Desenvolupar un flux de treball automatitzat que permeti analitzar i comparar la distribució espacial de l'activitat industrial a l'Àrea Metropolitana de Barcelona (AMB).
 
 ## Preguntes que volem respondre:
 1. Com es distribueix territorialment l'activitat industrial?
@@ -19,21 +19,22 @@ Això ens permetrà treballar amb dues variables complementàries: nombre d'edif
 - Documentar i publicar un projecte reproduïble a GitHub.
 
 # 2. Eines i tecnologies
-Aquest serà el nostre entorn:
-
 Eina - Funció
 Python - Llenguatge principal
 VS Code - Entorn de desenvolupament
+Google Colab / Jupyter Notebook - Entorn d'exploració i anàlisi
 GeoPandas - Manipulació de dades geogràfiques
 Shapely - Operacions geomètriques
 Pandas - Tractament de dades tabulars
 Matplotlib - Gràfics i visualitzacions
-(Jupyter Notebook - Exploració i anàlisi)
 QGIS - Revisió i cartografia final
 Git / GitHub - Control de versions i publicació
 
 # 3. Dades de partida
-Recuperarem les dades del projecte industrial que ja tens.
+La font principal de dades serà el Cadastre INSPIRE, del qual s'obtindran les
+geometries i els atributs dels edificis.
+
+Les dades es complementaran amb informació territorial i administrativa de l'AMB.
 
 Dades - Utilització
 Edificis del cadastre - Unitat d'anàlisi
@@ -42,23 +43,49 @@ Límits de barris - Anàlisi territorial
 Límits de districtes - Context administratiu
 Graella hexagonal - Anàlisi de concentració
 
-Treballarem principalment amb GeoPackage (.gpkg), perquè és un format pràctic i interoperable.
+Es treballarà principalment amb GeoPackage (.gpkg), perquè és un format pràctic i interoperable.
 
-No incorporarem fonts noves innecessàriament. Primer aprofitarem les dades que ja tenim.
+## Adquisició de les dades cadastrals
+La descàrrega de les dades del Cadastre INSPIRE es basa en el catàleg ATOM provincial.
+
+El procés inicial consisteix a:
+1. Consultar el catàleg ATOM del Cadastre.
+2. Localitzar el catàleg provincial de Barcelona.
+3. Extreure les referències dels conjunts de dades municipals d'edificis (*Buildings*).
+4. Construir un fitxer CSV amb el nom del municipi, l'adreça de descàrrega i el tipus de contingut.
+
+Aquest catàleg permetrà identificar i seleccionar posteriorment les dades 
+corresponents als municipis de l'àmbit d'estudi.
 
 # 4. Desenvolupament del projecte
-Proposta en quatre fases.
+El projecte es divideix en quatre fases.
 
-## FASE 1. Preparació de l'entorn i exploració de dades
-Primera prioritat
+## FASE 1.1. Preparació de l'entorn i exploració de dades
  - Crear un entorn virtual Python.
  - Instal·lar les llibreries necessàries.
  - Connectar VS Code amb l'entorn.
- - Llegir els GeoPackage amb GeoPandas.
- - Inspeccionar camps, tipus de dades, geometries i sistemes de coordenades.
- - Comprovar la qualitat de les dades.
 
-Resultat: entorn preparat i dades carregades correctament.
+Resultat: entorn preparat correctament.
+
+## FASE 1.2. Adquisició de les dades
+ - Consultar i interpretar el catàleg ATOM del Cadastre.
+ - Extreure el catàleg provincial de Barcelona.
+ - Delimitar l'àmbit d'estudi als municipis de l'AMB. 
+ - Validar les referències i els conjunts de dades municipals.
+
+Resultat: catàleg provincial de dades cadastrals i conjunt de referències municipals
+de l'àmbit d'estudi.
+
+### Arxius
+#### Notebook 01 - Adquisició del catàleg provincial
+`notebooks/01_adquisicio_dades_cataleg_provincial.ipynb`
+
+Extracció de les entrades del catàleg ATOM provincial de Barcelona i generació del fitxer `cataleg_provincial_barcelona.csv`.
+
+#### Notebook 02 - Àmbit d'estudi i validació
+`notebooks/02_ambit_estudi_i_validacio.ipynb`
+
+Construcció del conjunt de municipis de l'AMB, localització de les entrades corresponents al catàleg provincial i comprovació de la disponibilitat i coherència de les dades.
 
 ## FASE 2. Processament i anàlisi espacial
  - Seleccionar els edificis industrials.
@@ -92,23 +119,51 @@ Resultat: projecte reproduïble i presentable en un portafolis.
 El projecte s'estructura en les següents carpetes:
 
 dades/: dades originals i processades.
+
+notebooks/
+
 scripts/: codi i processos d'anàlisi.
+
 projectes_qgis/: projectes de treball de QGIS.
+
 resultats/: mapes i figures generats.
+
 documentacio/: metodologia i documentació tècnica.
+
+- `dades/originals/`: dades obtingudes directament de les fonts originals.
+- `dades/processades/`: dades transformades i preparades per a l'anàlisi.
+- `notebooks/`: notebooks de Python per a l'adquisició, el processament i l'anàlisi.
+- `scripts/`: codi i processos d'anàlisi reutilitzables.
+- `projectes_qgis/`: projectes de treball de QGIS.
+- `resultats/`: mapes, figures i resultats generats.
+- `documentacio/`: metodologia i documentació tècnica.
+
+Les dades originals i processades es conservaran localment; No s'incorporaran necessàriament al repositori, especialment quan siguin voluminoses o es puguin regenerar.
+
+## Catàleg provincial
+El primer notebook genera el fitxer `cataleg_provincial_barcelona.csv` a l'entorn de Google Colab i en facilita la descàrrega a l'ordinador local.
+
+Un cop descarregat, cal moure manualment el fitxer des de la carpeta de descàrregues de l'ordinador fins a: `dades/originals/`.
+
+Aquest fitxer serà utilitzat pel segon notebook per localitzar i validar les entrades corresponents als municipis de l'AMB.
 
 # 6. Documents i resultats finals
 El projecte haurà de tenir quatre elements:
 
-README.md : Presentació, objectius, dades i instruccions d'execució
-metodologia.md : Procés d'anàlisi, decisions i limitacions
+`README.md` : Presentació, objectius, dades i instruccions d'execució
+
+`metodologia.md` : Procés d'anàlisi, decisions i limitacions
+
 Scripts Python : Codi reproduïble i organitzat
+
 Cartografia final : 2–3 mapes o visualitzacions de resultats
 
 També conservarem el GeoPackage resultant, però no necessàriament pujarem totes les dades originals al repositori: dependrà de les condicions de reutilització i del volum.
 
 # 7. Estat del projecte
 En desenvolupament.
+
+- Extracció del catàleg provincial del Cadastre INSPIRE. **CHECK**
 
 # 8. Autoria
 Projecte personal de creixement professional.
