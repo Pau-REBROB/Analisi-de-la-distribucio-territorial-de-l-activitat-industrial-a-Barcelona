@@ -140,12 +140,16 @@ documentacio/: metodologia i documentació tècnica.
 
 Les dades originals i processades es conservaran localment; No s'incorporaran necessàriament al repositori, especialment quan siguin voluminoses o es puguin regenerar.
 
-## Catàleg provincial
-El primer notebook genera el fitxer `cataleg_provincial_barcelona.csv` a l'entorn de Google Colab i en facilita la descàrrega a l'ordinador local.
+## Execució dels notebooks (Google Colab o local)
+Els notebooks detecten l'entorn i fan servir les rutes adequades:
 
-Un cop descarregat, cal moure manualment el fitxer des de la carpeta de descàrregues de l'ordinador fins a: `dades/originals/`.
+- **En local** (VS Code/Jupyter): llegeixen i escriuen directament a `dades/originals/` i `dades/processades/`. Es poden executar des de l'arrel del projecte o des de `notebooks/`.
+- **A Google Colab**: treballen a `/content` i, en acabar, baixen els fitxers generats a l'ordinador.
 
-Aquest fitxer serà utilitzat pel segon notebook per localitzar i validar les entrades corresponents als municipis de l'AMB.
+Flux de dades entre notebooks:
+
+1. El notebook 01 genera `cataleg_provincial_barcelona.csv` (a `dades/originals/`). A Colab cal moure'l manualment des de la carpeta de descàrregues fins a `dades/originals/` (o tornar-lo a pujar al notebook 02).
+2. El notebook 02 el llegeix, localitza i valida els 36 municipis de l'AMB, descarrega els edificis i genera `edificis_amb.gpkg` (a `dades/processades/`).
 
 # 6. Documents i resultats finals
 El projecte haurà de tenir quatre elements:
