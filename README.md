@@ -163,7 +163,17 @@ També conservarem el GeoPackage resultant, però no necessàriament pujarem tot
 # 7. Estat del projecte
 En desenvolupament.
 
-- Extracció del catàleg provincial del Cadastre INSPIRE. **CHECK**
+# 7. Estat del projecte
+En desenvolupament.
+
+- FASE 1.1. Preparació de l'entorn i exploració de dades. **CHECK**
+- FASE 1.2. Adquisició de les dades. **CHECK**
+  - Extracció del catàleg provincial del Cadastre INSPIRE. **CHECK**
+  - Àmbit d'estudi (36 municipis de l'AMB) i validació amb l'ICGC. **CHECK**
+  - Descàrrega dels edificis i generació d'`edificis_amb.gpkg`. **CHECK**
+- FASE 2. Processament i anàlisi espacial. Pendent.
+- FASE 3. Anàlisi i visualització. Pendent.
+- FASE 4. Automatització i publicació. Pendent.
 
 # 8. Autoria
 Projecte personal de creixement professional.
