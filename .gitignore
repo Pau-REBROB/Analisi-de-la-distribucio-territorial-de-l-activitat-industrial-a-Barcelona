@@ -20,9 +20,6 @@ dades/processades/**
 *.aux.xml
 *.qmd
 
-# Resultats generats
-resultats/
-
 # Dades temporals i memòries cau
 *.gpkg-wal
 *.gpkg-shm
