@@ -140,6 +140,25 @@ documentacio/: metodologia i documentació tècnica.
 
 Les dades originals i processades es conservaran localment; No s'incorporaran necessàriament al repositori, especialment quan siguin voluminoses o es puguin regenerar.
 
+## Instal·lació de l'entorn
+El projecte necessita Python 3.12 i les llibreries definides a `environment.yml`.
+
+```bash
+conda env create -f environment.yml
+conda activate projecte_industrial
+python scripts/00_comprovar_entorn.py
+```
+
+L'script de comprovació mostra les versions instal·lades i avisa si la llibreria de projeccions (PROJ) apunta fora de l'entorn actiu, un problema habitual quan hi ha una altra instal·lació geoespacial al sistema (per exemple, PostgreSQL/PostGIS).
+
+Si l'entorn ja existeix i has afegit llibreries al fitxer:
+
+```bash
+conda env update -f environment.yml --prune
+```
+
+Per executar els notebooks a VS Code, selecciona el kernel `projecte_industrial`. A Google Colab no cal fer res: les llibreries ja hi són instal·lades.
+
 ## Execució dels notebooks (Google Colab o local)
 Els notebooks detecten l'entorn i fan servir les rutes adequades:
 
@@ -150,6 +169,11 @@ Flux de dades entre notebooks:
 
 1. El notebook 01 genera `cataleg_provincial_barcelona.csv` (a `dades/originals/`). A Colab cal moure'l manualment des de la carpeta de descàrregues fins a `dades/originals/` (o tornar-lo a pujar al notebook 02).
 2. El notebook 02 el llegeix, localitza i valida els 36 municipis de l'AMB, descarrega els edificis i genera `edificis_amb.gpkg` (a `dades/processades/`).
+
+## Codis municipals
+El catàleg del Cadastre no fa servir els codis INE sinó els seus propis codis de municipi: només coincideixen en 9 dels 36 municipis de l'AMB (per exemple, Barcelona és 08019 a l'INE i 08900 al Cadastre). Per això l'enllaç entre l'AMB i el catàleg es fa pel **nom normalitzat** i no pel codi.
+
+La taula de correspondència entre els tres sistemes de codis (INE, Cadastre i ICGC) és a `documentacio/correspondencia_codis_municipals.csv`.
 
 # 6. Documents i resultats finals
 El projecte haurà de tenir quatre elements:
