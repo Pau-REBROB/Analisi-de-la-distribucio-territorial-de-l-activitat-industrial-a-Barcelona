@@ -1,0 +1,37 @@
+municipi,codi_ine,codi_cadastre,codi_icgc,titol_cataleg_cadastre,coincideix_ine_cadastre
+Badalona,08015,08015,080155, 08015-BADALONA buildings,True
+Badia del Vallès,08904,08312,089045, 08312-BADIA DEL VALLES buildings,False
+Barberà del Vallès,08252,08252,082520, 08252-BARBERA DEL VALLES buildings,True
+Barcelona,08019,08900,080193, 08900-BARCELONA buildings,False
+Begues,08020,08020,080207, 08020-BEGUES buildings,True
+Castellbisbal,08054,08053,080543, 08053-CASTELLBISBAL buildings,False
+Castelldefels,08056,08055,080569, 08055-CASTELLDEFELS buildings,False
+Cerdanyola del Vallès,08266,08266,082665, 08266-CERDANYOLA DEL VALLES buildings,True
+Cervelló,08068,08067,080689, 08067-CERVELLO buildings,False
+Corbera de Llobregat,08072,08071,080728, 08071-CORBERA DE LLOBREGAT buildings,False
+Cornellà de Llobregat,08073,08072,080734, 08072-CORNELLA DE LLOBREGAT buildings,False
+El Papiol,08158,08157,081580, 08157-EL PAPIOL buildings,False
+El Prat de Llobregat,08169,08168,081691, 08168-EL PRAT DE LLOBREGAT buildings,False
+Esplugues de Llobregat,08077,08076,080771, 08076-ESPLUGUES DE LLOBREGAT buildings,False
+Gavà,08089,08088,080898, 08088-GAVA buildings,False
+L'Hospitalet de Llobregat,08101,08100,081017, 08100-L HOSPITALET DE LLOBREGAT buildings,False
+La Palma de Cervelló,08905,08313,089058, 08313-LA PALMA DE CERVELLO buildings,False
+Molins de Rei,08123,08122,081234, 08122-MOLINS DE REI buildings,False
+Montcada i Reixac,08125,08124,081252, 08124-MONTCADA I REIXAC buildings,False
+Montgat,08126,08125,081265, 08125-MONTGAT buildings,False
+Pallejà,08157,08156,081574, 08156-PALLEJA buildings,False
+Ripollet,08180,08179,081803, 08179-RIPOLLET buildings,False
+Sant Adrià de Besòs,08194,08193,081944, 08193-SANT ADRIA DE BESOS buildings,False
+Sant Andreu de la Barca,08196,08195,081960, 08195-SANT ANDREU DE LA BARCA buildings,False
+Sant Boi de Llobregat,08200,08199,082009, 08199-SANT BOI DE LLOBREGAT buildings,False
+Sant Climent de Llobregat,08204,08203,082042, 08203-SANT CLIMENT DE LLOBREGAT buildings,False
+Sant Cugat del Vallès,08205,08204,082055, 08204-SANT CUGAT DEL VALLES buildings,False
+Sant Feliu de Llobregat,08211,08210,082114, 08210-SANT FELIU DE LLOBREGAT buildings,False
+Sant Joan Despí,08217,08216,082172, 08216-SANT JOAN DESPI buildings,False
+Sant Just Desvern,08221,08219,082212, 08219-SANT JUST DESVERN buildings,False
+Sant Vicenç dels Horts,08263,08263,082634, 08263-SANT VICEN DELS HORTS buildings,True
+Santa Coloma de Cervelló,08244,08244,082444, 08244-SANTA COLOMA DE CERVELLO buildings,True
+Santa Coloma de Gramenet,08245,08245,082457, 08245-SANTA COLOMA DE GRAMENET buildings,True
+Tiana,08282,08282,082824, 08282-TIANA buildings,True
+Torrelles de Llobregat,08289,08289,082896, 08289-TORRELLES DE LLOBREGAT buildings,True
+Viladecans,08301,08302,083015, 08302-VILADECANS buildings,False

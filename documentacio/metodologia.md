@@ -15,6 +15,7 @@
 ## 3. Enllaç entre l'AMB i el catàleg del Cadastre
 - El catàleg utilitza codis propis del Cadastre, que no coincideixen amb l'INE en la majoria de municipis. L'enllaç es fa pel nom normalitzat (sense accents ni majúscules).
 - Excepció: Sant Vicenç dels Horts, perquè el títol del catàleg no conté la «Ç». S'assigna manualment.
+- Taula de correspondència: `correspondencia_codis_municipals.csv` (a la mateixa carpeta).
 
 ## 4. Validacions fetes (Fase 1.2)
 - Disponibilitat i validesa dels ZIP i GML de cada municipi.
