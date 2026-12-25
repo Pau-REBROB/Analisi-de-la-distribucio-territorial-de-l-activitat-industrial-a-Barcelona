@@ -170,6 +170,53 @@ Flux de dades entre notebooks:
 1. El notebook 01 genera `cataleg_provincial_barcelona.csv` (a `dades/originals/`). A Colab cal moure'l manualment des de la carpeta de descàrregues fins a `dades/originals/` (o tornar-lo a pujar al notebook 02).
 2. El notebook 02 el llegeix, localitza i valida els 36 municipis de l'AMB, descarrega els edificis i genera `edificis_amb.gpkg` (a `dades/processades/`).
 
+## Resolució de problemes
+
+### `CRSError: ... no database context specified`
+Aquest error també pot arribar com a «PROJ no llegeix les dades de l'entorn actiu», que és el missatge que mostra el notebook 02.
+
+**Causa.** PROJ (la llibreria de sistemes de coordenades que fan servir `pyproj` i `geopandas`) llegeix les seves dades de la variable d'entorn `PROJ_LIB`. Si el sistema té aquesta variable apuntant a una altra instal·lació (per exemple, la de PostgreSQL/PostGIS), PROJ fa servir una base de dades incompatible i falla. Passa quan el kernel del notebook s'inicia sense l'entorn conda activat.
+
+**Comprovació.** En una cel·la del notebook:
+
+```python
+import os, pyproj
+print(os.environ.get("PROJ_LIB"))
+print(pyproj.datadir.get_data_dir())
+```
+
+Les dues rutes han d'estar dins de l'entorn (a Windows, `...\envs\projecte_industrial\Library\share\proj`). Si apunten a una altra instal·lació, és aquest problema.
+
+**Solució ràpida.** Tanca VS Code i obre'l des d'una consola amb l'entorn activat:
+
+```bash
+conda activate projecte_industrial
+code .
+```
+
+**Solució permanent: un kernel propi.** Així el notebook funciona independentment de com s'obri VS Code.
+
+1. Registra el kernel amb l'entorn activat:
+
+   ```bash
+   python -m ipykernel install --user --name projecte_industrial_proj --display-name "Python (projecte_industrial, PROJ fix)"
+   ```
+
+2. Busca la seva carpeta amb `jupyter kernelspec list` i obre el fitxer `kernel.json` que hi ha a dins. Afegeix un bloc `"env"` amb la ruta de PROJ de l'entorn. Per obtenir-la, executa `python -c "import sys; print(sys.prefix)"` i afegeix `\Library\share\proj`:
+
+   ```json
+   "env": {
+     "PROJ_LIB": "<ruta de l'entorn>\\Library\\share\\proj",
+     "PROJ_DATA": "<ruta de l'entorn>\\Library\\share\\proj"
+   },
+   ```
+
+   Les barres inverses han d'anar dobles (`\\`) i el bloc va entre `"argv"` i `"display_name"`.
+
+3. Selecciona el kernel *Python (projecte_industrial, PROJ fix)* al notebook.
+
+El `kernel.json` és una configuració local de cada ordinador: no forma part del repositori.
+
 ## Codis municipals
 El catàleg del Cadastre no fa servir els codis INE sinó els seus propis codis de municipi: només coincideixen en 9 dels 36 municipis de l'AMB (per exemple, Barcelona és 08019 a l'INE i 08900 al Cadastre). Per això l'enllaç entre l'AMB i el catàleg es fa pel **nom normalitzat** i no pel codi.
 
